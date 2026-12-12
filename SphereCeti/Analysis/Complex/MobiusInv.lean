@@ -18,14 +18,18 @@ The modular matrix `S = !![0, -1; 1, 0]` acts on `ℂ` by the Möbius transforma
 requires the chain rule, so this file defines the map on all of `ℂ` (with the junk value `0` at
 `z = 0`) and computes its complex derivative: at every `z ≠ 0`, the derivative is `(z ^ 2)⁻¹`.
 
+The map is generic complex analysis, so it is stated in the root `Complex` namespace, the form
+intended for upstream.  It provides the roadmap targets `Contour.mobiusInv`,
+`Contour.mobiusInv_apply` and `Contour.hasDerivAt_mobiusInv` of `SphereCetiRoadmap/Suggested.lean`.
+
 ## Main definitions
 
-* `SphereCeti.Contour.mobiusInv`: the map `z ↦ -z⁻¹` on `ℂ`.
+* `Complex.mobiusInv`: the map `z ↦ -z⁻¹` on `ℂ`.
 
 ## Main statements
 
-* `SphereCeti.Contour.mobiusInv_apply`: the evaluation formula `mobiusInv z = -z⁻¹`.
-* `SphereCeti.Contour.hasDerivAt_mobiusInv`: `mobiusInv` has derivative `(z ^ 2)⁻¹` at every
+* `Complex.mobiusInv_apply`: the evaluation formula `mobiusInv z = -z⁻¹`.
+* `Complex.hasDerivAt_mobiusInv`: `mobiusInv` has derivative `(z ^ 2)⁻¹` at every
   nonzero `z`.
 
 ## Provenance
@@ -38,7 +42,7 @@ proofs in this file were written independently of that source; no proof text is 
 
 public section
 
-namespace SphereCeti.Contour
+namespace Complex
 
 /-- The inversion `z ↦ -1/z`, the Möbius transformation of the modular matrix `S`. -/
 noncomputable def mobiusInv : ℂ → ℂ := fun z => -z⁻¹
@@ -61,4 +65,4 @@ theorem hasDerivAt_mobiusInv {z : ℂ} (hz : z ≠ 0) :
   rw [neg_neg] at h
   exact h
 
-end SphereCeti.Contour
+end Complex
