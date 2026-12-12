@@ -18,10 +18,6 @@ The modular matrix `S = !![0, -1; 1, 0]` acts on `ℂ` by the Möbius transforma
 requires the chain rule, so this file defines the map on all of `ℂ` (with the junk value `0` at
 `z = 0`) and computes its complex derivative: at every `z ≠ 0`, the derivative is `(z ^ 2)⁻¹`.
 
-The map is generic complex analysis, so it is stated in the root `Complex` namespace, the form
-intended for upstream.  It provides the roadmap targets `Contour.mobiusInv`,
-`Contour.mobiusInv_apply` and `Contour.hasDerivAt_mobiusInv` of `SphereCetiRoadmap/Suggested.lean`.
-
 ## Main definitions
 
 * `Complex.mobiusInv`: the map `z ↦ -z⁻¹` on `ℂ`.
